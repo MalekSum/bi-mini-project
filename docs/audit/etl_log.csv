@@ -1,1 +1,6 @@
-step,source,query_name,transformation,justification,rows_before,rows_after,done_by,date
+﻿step,source,query_name,transformation,justification,rows_before,rows_after,done_by,date
+ETL-MYSQL-001,MySQL,Clean_Clients,Trim and clean text columns; normalize city casing; normalize sexe; replace NULL email; remove duplicate id_client,"Standardize client attributes, handle missing email, and enforce one row per client ID",101,100,Person 1,2026-12-21
+ETL-MYSQL-002,MySQL,Commandes_Probleme,Normalize statut and use Left Anti join against Clean_Clients,Isolate orders whose client key has no matching cleaned client,250,1,Person 1,2026-12-21
+ETL-MYSQL-003,MySQL,Clean_Commandes,Normalize statut; Left Outer join with Clean_Clients; retain matched clients; add Hors_Periode flag,Keep valid client-linked orders and flag dates outside 2026-01-01..2026-03-31,250,249,Person 1,2026-12-21
+ETL-MYSQL-004,MySQL,Details_Probleme,Remove empty rows and filter id_produit = P999,Isolate detail lines referencing a product that does not exist,504,1,Person 1,2026-12-21
+ETL-MYSQL-005,MySQL,Clean_Details,Remove empty rows; exclude P999; remove duplicate L99999; correct L00006 quantity and L00013 unit price; recalculate montant_ligne,"Remove invalid and duplicate lines, correct known values, and recompute line amount consistently",504,502,Person 1,2026-12-21
