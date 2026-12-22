@@ -36,3 +36,11 @@ TXT-002,TXT,Logs_Transactions.txt,statut,Line 6 / CMD0128,Inconsistent category,
 TXT-003,TXT,Logs_Transactions.txt,date_heure,Line 9 / CMD0010,Invalid date,Date 2026-02-31 does not exist.,Source data / Power Query,Isolate in Logs_Probleme,Treated
 TXT-004,TXT,Logs_Transactions.txt,id_commande,Line 12 / CMD9999,Missing foreign-key reference,Order CMD9999 does not exist in Commandes.,Source data / Power Query,Isolate in Logs_Probleme,Treated
 TXT-005,TXT,Logs_Transactions.txt,id_commande,CMD0020 REFUND SUCCESS,Reference to an isolated order,"Order CMD0020 is in Commandes_Probleme (client C9999), so it is absent from Clean_Commandes.",Source data / Power Query,Isolate in Logs_Probleme,Treated
+CSV-001,CSV,Produits.csv,prix_vente_reference,"24 produits sur 60",Negative margin,"Le prix d'achat est supérieur au prix de vente pour 24 produits.",Power Query margin flag,"Keep rows and flag anomalie_marge",Flagged
+CSV-002,CSV,Mouvements_Stock.csv,id_mouvement,STK0026,Duplicate record,"STK0026 appears twice with identical values.",Keep Duplicates,"Keep original rows; report duplicate for validation",Flagged
+CSV-003,CSV,Mouvements_Stock.csv,date_mouvement,STK0021,Invalid date,"31/02/2026 is not a valid date; conversion generated an error.",Power Query date conversion,"Replace error with null and add statut_date",Treated
+CSV-004,CSV,Mouvements_Stock.csv,type_mouvement,STK0016,Whitespace / casing,"Value 'sortie ' contains a trailing space and lower-case letters.",Power Query,"Trim then Uppercase",Treated
+CSV-005,CSV,Mouvements_Stock.csv,quantite,STK0003,Negative quantity,"Quantity is -5.",Power Query controle_quantite,"Flag as Quantité négative; do not invent a correction",Flagged
+CSV-006,CSV,Mouvements_Stock.csv,id_produit,STK0009 / P999,Missing foreign-key reference,"P999 does not exist in Clean_Produits.",Left Anti join,"Keep unmatched row in reference-control query",Flagged
+XML-001,XML,Livraisons.xml,quantite,LIV002_07,Negative quantity,"Quantity is -35.",Power Query controle_quantite,"Flag as Quantité négative; do not invent a correction",Flagged
+XML-002,XML,Livraisons.xml,produit,LIV009_04 / P999,Missing foreign-key reference,"P999 does not exist in Clean_Produits.",Left Anti join,"Keep unmatched row in reference-control query",Flagged
