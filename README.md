@@ -16,14 +16,13 @@ Brief: `docs/Enonce_MiniProjet_BI.pdf` - Answer template: `report/Reponse_Etudia
 ## 2. Who does what
 | # | Name | Role | Task file |
 |---|------|------|-----------|
-| 1 | ______ | Lead data engineer: MySQL import, clean Clients/Commandes/Details, owns master .pbix | docs/tasks/person1.md |
-| 2 | ______ | Clean CSV + XML: Produits, Magasins, Mouvements_Stock, Fournisseurs, Livraisons | docs/tasks/person2.md |
-| 3 | ______ | Clean JSON + Excel + TXT: Paiements, Interactions_Web, Objectifs, Logs; section 2.3 | docs/tasks/person3.md |
-| 4 | ______ | Data model: dimensions, 2 fact tables, relationships, checks, dictionary (Part 3) | docs/tasks/person4.md |
-| 5 | ______ | DAX measures M1-M6 + KPI cards, charts, slicers (Parts 4-5) | docs/tasks/person5.md |
-| 6 | ______ | OLAP, interpretation, final PDF report, audit table, ETL log, AI declaration (Parts 6-8) | docs/tasks/person6.md |
+| 1 | HAMMACHE Abdelmalek | Lead data engineer: MySQL import, clean Clients/Commandes/Details, owns master .pbix | docs/tasks/person1.md |
+| 2 | TAKHEROUBT Manel | Clean CSV + XML: Produits, Magasins, Mouvements_Stock, Fournisseurs, Livraisons | docs/tasks/person2.md |
+| 3 | MERDAS Manel | Clean JSON + Excel + TXT: Paiements, Interactions_Web, Objectifs, Logs; section 2.3 | docs/tasks/person3.md |
+| 4 | KHELFA Ahmed Toufik Rayane | Data model: dimensions, 2 fact tables, relationships, checks, dictionary (Part 3) | docs/tasks/person4.md |
+| 5 | FERGUENE Sid Ahmed | DAX measures M1-M6 + KPI cards, charts, slicers (Parts 4-5) | docs/tasks/person5.md |
+| 6 | BENSOULA Abdelbahi | OLAP, interpretation, final PDF report, audit table, ETL log, AI declaration (Parts 6-8) | docs/tasks/person6.md |
 
-(Write each person's name in the table.)
 
 ## 3. How we share work (important)
 Power BI .pbix files cannot be merged. So:
@@ -56,7 +55,7 @@ Naming in Power Query: `Src_` raw query (disable load), `Clean_` cleaned, `Dim_`
 
 ## 6. Folder map
 - `data/raw/` original sources (read-only)
-- `etl/` M code per person
+- `etl/` M code per person (`person4_model/` holds the Dim_ and Fact_ queries)
 - `model/` schema diagram + data dictionary
 - `dax/` measures M1-M6
 - `pbix/` master Power BI file
@@ -64,15 +63,18 @@ Naming in Power Query: `Src_` raw query (disable load), `Clean_` cleaned, `Dim_`
 - `report/` final report + answer template
 
 ## 7. Deliverables checklist
-- [ ] .pbix with Power Query, model, DAX
-- [ ] DW schema + dictionary (grain, keys, measures)
-- [ ] PDF report answering all questions
-- [ ] Anomaly audit table + ETL log
-- [ ] OLAP screenshots + dashboard
-- [ ] AI-tools usage declaration
+- [x] .pbix with Power Query, model, DAX: `pbix/BI_Master.pbix`
+- [x] DW schema + dictionary: `model/schema.png`, `model/dictionary.md`
+- [x] PDF report: `report/Rapport_Final.pdf`
+- [x] Anomaly audit table + ETL log: `docs/audit/`
+- [x] OLAP screenshots + dashboard: `docs/screenshots/`
+- [x] AI-tools usage declaration: annex of the report
 
-## 8. Open decisions (decide together, write the choice in the report)
-1. Do "En attente" orders count as valid revenue?
-2. If `montant_ligne` differs from qty x unit price, which one wins?
-3. Are negative-margin products real or errors?
-4. Database name: `mini_bi` vs `mini_bi_v1`.
+## 8. Decisions
+1. **Valid orders:** only `Payée` orders count (rule given by the professor). `En attente` orders are shown on a separate page, `Annulée` orders are excluded.
+2. **Line amount:** recomputed as quantity x unit price for every line.
+3. **Negative-margin products:** kept and flagged (`anomalie_marge`), prices not changed.
+4. **Database name:** `mini_bi`.
+5. **Period:** January to March 2026, the period covered by the targets. CMD0030 (2026-04-15) is excluded.
+6. **CMD0020:** its client C9999 does not exist, so the order is isolated in `Commandes_Probleme`.
+7. **Missing target (M03, January):** left empty; this store and month is not in the achievement rate.

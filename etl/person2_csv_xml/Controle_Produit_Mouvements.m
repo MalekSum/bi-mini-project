@@ -1,5 +1,4 @@
 let
-  Source = Table.NestedJoin(Mouvements_Stock, {"id_produit"}, Produits, {"id_produit"}, "Produits", JoinKind.LeftAnti),
-  #"Changed column type" = Table.TransformColumnTypes(Source, {{"id_mouvement", type text}, {"id_produit", type text}, {"id_magasin", type text}, {"type_mouvement", type text}, {"quantite", Int64.Type}, {"stock_declare_apres", Int64.Type}}, "en-US")
+    Controle_Produit_Mouvements = Table.NestedJoin(Clean_Mouvements_Stock, {"id_produit"}, Clean_Produits, {"id_produit"}, "Match", JoinKind.LeftAnti)
 in
-  #"Changed column type"
+    Controle_Produit_Mouvements

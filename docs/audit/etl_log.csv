@@ -17,10 +17,16 @@ ETL-JSON-005,JSON / MySQL,Rapprochement_Paiements_Commandes,Join Clean_Paiements
 ETL-XLSX-004,Excel / CSV,Objectifs_Magasins_Probleme,Left Anti join of the store ids of Objectifs_Mensuels and Commerciaux against Magasins.csv,List the unknown store ids before correction (section 2.3),38,2,Person 3,2026-12-21
 ETL-CSVXML-001,CSV,Clean_Produits,"Set text and decimal types; add anomalie_marge","Identify products where purchase price exceeds sale price",60,60,Person 2,2026-12-22
 ETL-CSVXML-002,CSV,Clean_Magasins,"Promote first row to headers; set text types; check unique store IDs","Standardize the 8 store records",8,8,Person 2,2026-12-22
-ETL-CSVXML-003,CSV,Clean_Mouvements_Stock,"Normalize type_mouvement with Trim and Uppercase; convert dates; add statut_date and controle_quantite","Standardize movement fields and flag invalid date and negative quantity",251,251,Person 2,2026-12-22
+ETL-CSVXML-003,CSV,Clean_Mouvements_Stock,"Normalize type_mouvement with Trim and Uppercase; convert dates (31/02/2026 becomes null); remove duplicate STK0026; add statut_date and controle_quantite","One row per movement; flag invalid date and negative quantity",251,250,Person 2,2026-12-23
 ETL-CSVXML-004,XML,Clean_Fournisseurs,"Import XML and expand nested tables","Extract supplier ID, name and city",15,15,Person 2,2026-12-22
 ETL-CSVXML-005,XML,Clean_Livraisons,"Expand XML; convert dates; set numeric types; add controle_quantite","Prepare 105 delivery records and flag negative quantity",105,105,Person 2,2026-12-22
-ETL-CSVXML-006,CSV / XML,Controle_Produit_Mouvements,"Left Anti join Clean_Mouvements_Stock with Clean_Produits","Identify movements with an unknown product reference",251,1,Person 2,2026-12-22
-ETL-CSVXML-007,CSV,Controle_Magasin_Mouvements,"Left Anti join Clean_Mouvements_Stock with Clean_Magasins","Check that movement store IDs exist",251,0,Person 2,2026-12-22
+ETL-CSVXML-006,CSV / XML,Controle_Produit_Mouvements,"Left Anti join Clean_Mouvements_Stock with Clean_Produits","Identify movements with an unknown product reference",250,1,Person 2,2026-12-22
+ETL-CSVXML-007,CSV,Controle_Magasin_Mouvements,"Left Anti join Clean_Mouvements_Stock with Clean_Magasins","Check that movement store IDs exist",250,0,Person 2,2026-12-22
 ETL-CSVXML-008,XML / CSV,Controle_Produit_Livraisons,"Left Anti join Clean_Livraisons with Clean_Produits","Identify deliveries with an unknown product reference",105,1,Person 2,2026-12-22
 ETL-CSVXML-009,XML,Controle_Fournisseur_Livraisons,"Left Anti join Clean_Livraisons with Clean_Fournisseurs","Check that delivery supplier IDs exist",105,0,Person 2,2026-12-22
+ETL-MODEL-001,Power Query,Dim_Date,"Generate one row per day from 2026-01-01 to 2026-03-31; add Annee, Trimestre, MoisNum, Mois, AnneeMois",Shared time dimension for sales and targets,0,90,Person 4,2026-12-24
+ETL-MODEL-002,CSV / Excel,Dim_Produit,"Left join Clean_Produits with Clean_Remises on categorie; add taux_remise, remise_valide, taux_applique",Give each product its valid discount,60,60,Person 4,2026-12-24
+ETL-MODEL-003,CSV,Dim_Magasin,Set text types on Clean_Magasins,One row per store,8,8,Person 4,2026-12-24
+ETL-MODEL-004,MySQL,Dim_Client,"Select id_client, nom_client, sexe, ville from Clean_Clients",One row per client,100,100,Person 4,2026-12-24
+ETL-MODEL-005,MySQL,Fact_Ventes,"Inner join Clean_Details with Clean_Commandes; exclude Hors_Periode orders",Grain: one order line. Drops the 2 lines of CMD0020 (unknown client) and the 2 lines of CMD0030 (April),502,498,Person 4,2026-12-24
+ETL-MODEL-006,Excel,Fact_Objectifs,Add date_mois = first day of the month,Grain: one store and one month; allows the link with Dim_Date,24,24,Person 4,2026-12-24
